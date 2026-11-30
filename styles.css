@@ -20,3 +20,21 @@
   .approach,.situations-intro{grid-template-columns:1fr}
   .approach-photo{grid-row:2}
 }
+
+.skip-link{position:absolute;inset:8px auto auto 8px;z-index:20;background:#fff;color:var(--navy);padding:12px;transform:translateY(-150%)}
+.skip-link:focus{transform:none}
+:focus-visible{outline:3px solid #2f72b5;outline-offset:4px}
+.faq{background:#f5f0e6}
+.faq details{max-width:780px;border-top:1px solid #a6b1b7}
+.faq details:last-child{border-bottom:1px solid #a6b1b7}
+.faq summary{padding:18px 0;color:var(--navy);font-weight:700;cursor:pointer}
+.faq details p,.privacy p{max-width:750px;color:#4f6574;line-height:1.65}
+.privacy{padding-block:48px}
+.privacy h2{color:var(--navy);font-size:30px}
+.contact-form label{font-size:13px}
+.contact-form input,.contact-form textarea{min-width:0;font-size:16px}
+.contact-form small{font-size:13px;color:#4f6574}
+.contact-form small a,footer>a:not(.brand){text-decoration:underline}
+.native-feedback{display:none}
+.native-feedback:target,.submission-error:not([hidden]){display:block;padding:12px;background:#e7f3ed;color:#174936}
+.native-error:target,.submission-error:not([hidden]){background:#faece7;color:#852b27}

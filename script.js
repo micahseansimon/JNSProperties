@@ -28,7 +28,7 @@ form.addEventListener("submit", async (event) => {
   try {
     submissionId ??= crypto.randomUUID();
     const input = Object.fromEntries(new FormData(form));
-    const response = await fetch("https://jns-os.vercel.app/api/website-leads", {
+    const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify({ ...input, submissionId }),
@@ -37,6 +37,7 @@ form.addEventListener("submit", async (event) => {
     submissionId = undefined;
     fields.hidden = true;
     success.hidden = false;
+    success.focus();
   } catch {
     error.hidden = false;
   } finally {
@@ -49,6 +50,7 @@ form.querySelector(".reset-form").addEventListener("click", () => {
   form.reset();
   fields.hidden = false;
   success.hidden = true;
+  form.elements.firstName.focus();
 });
 
 document.querySelector("#year").textContent = new Date().getFullYear();
