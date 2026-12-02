@@ -92,6 +92,7 @@
           <div class="field-row"><label>First name<input required maxlength="75" name="firstName" autocomplete="given-name" placeholder="Your first name"></label><label>Last name<input required maxlength="75" name="lastName" autocomplete="family-name" placeholder="Your last name"></label></div>
           <label>Email address<input required maxlength="254" type="email" name="email" autocomplete="email" placeholder="you@example.com"></label>
           <label>Property address<input required name="address" maxlength="200" pattern=".*\S.*" autocomplete="off" placeholder="Street address, city, state, ZIP"></label>
+          <label>Phone number (optional)<input maxlength="40" type="tel" name="phone" autocomplete="tel" placeholder="(330) 555-0123"></label>
           <label>What would you like help with?<textarea name="message" maxlength="2000" rows="3" placeholder="Share as much or as little as you’d like."></textarea></label>
           <div hidden><label>Website<input name="website" tabindex="-1" autocomplete="off"></label></div>
           <p class="submission-error" role="alert" hidden>We couldn’t send your request. Your details are still here. Please try again.</p>
@@ -104,7 +105,7 @@
 
     <section class="privacy section" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Inquiry privacy</h2>
-      <p>We use your name, email, property address and any message you provide to answer your inquiry and evaluate the property. Inquiries are stored in our private lead workspace and spreadsheet. Please leave out financial account numbers, passwords and other sensitive documents.</p>
+      <p>We use your name, email, property address, and any phone number or message you provide to answer your inquiry and evaluate the property. Inquiries are stored in our private lead workspace and spreadsheet. Please leave out financial account numbers, passwords and other sensitive documents.</p>
     </section>
     <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">JNS</span><span>PROPERTIES</span></a><p>Direct, human-centered property solutions.</p><a href="#privacy">Inquiry privacy</a><p class="copyright">© <span id="year"></span> JNS Properties. All rights reserved.</p></footer>
   </main>
