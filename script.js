@@ -18,6 +18,12 @@ const success = form.querySelector(".success");
 const submit = form.querySelector('button[type="submit"]');
 const error = form.querySelector(".submission-error");
 let submissionId;
+const params = new URLSearchParams(location.search);
+const paidMetaCampaign = params.get('utm_source') === 'meta'
+  && params.get('utm_medium') === 'paid_social'
+  && params.get('utm_campaign') === 'jns_akron_cash_offer'
+  ? 'jns_akron_cash_offer'
+  : undefined;
 
 form.addEventListener("submit", async (event) => {
   event.preventDefault();
@@ -31,7 +37,7 @@ form.addEventListener("submit", async (event) => {
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...input, submissionId }),
+      body: JSON.stringify({ ...input, submissionId, campaign: paidMetaCampaign }),
     });
     if (!response.ok) throw new Error("Submission failed");
     submissionId = undefined;
