@@ -1,62 +1,45 @@
-const menuButton = document.querySelector(".menu-button");
-const nav = document.querySelector(".nav");
-
-menuButton.addEventListener("click", () => {
-  const open = nav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(open));
-});
-
-nav.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => {
-  nav.classList.remove("open");
-  menuButton.setAttribute("aria-expanded", "false");
-}));
-
-const form = document.querySelector("#contact-form");
-const fields = form.querySelector(".form-fields");
-const success = form.querySelector(".success");
-
-const submit = form.querySelector('button[type="submit"]');
-const error = form.querySelector(".submission-error");
+const form = document.querySelector("#offer");
+const button = form.querySelector("button");
+const status = form.querySelector(".form-status");
+const error = form.querySelector(".form-error");
+const liveSite = location.protocol === "https:" && location.hostname === "jnscashhomes.com";
 let submissionId;
-const params = new URLSearchParams(location.search);
-const paidMetaCampaign = params.get('utm_source') === 'meta'
-  && params.get('utm_medium') === 'paid_social'
-  && params.get('utm_campaign') === 'jns_akron_cash_offer'
-  ? 'jns_akron_cash_offer'
-  : undefined;
 
-form.addEventListener("submit", async (event) => {
+form.addEventListener("submit", async event => {
   event.preventDefault();
-  if (submit.disabled) return;
-  submit.disabled = true;
-  form.setAttribute("aria-busy", "true");
+  if (button.disabled) return;
   error.hidden = true;
+  status.hidden = true;
+  if (!liveSite) {
+    status.textContent = "Preview complete. This test did not send or save your information.";
+    status.hidden = false;
+    status.focus();
+    return;
+  }
+
+  form.setAttribute("aria-busy", "true");
+  button.disabled = true;
+  button.textContent = "Sending…";
   try {
     submissionId ??= crypto.randomUUID();
-    const input = Object.fromEntries(new FormData(form));
+    const lead = Object.fromEntries(new FormData(form));
     const response = await fetch(form.action, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ ...input, submissionId, campaign: paidMetaCampaign }),
+      body: JSON.stringify({ ...lead, submissionId }),
     });
-    if (!response.ok) throw new Error("Submission failed");
+    if (response.status !== 204) throw new Error("Inquiry was not saved");
     submissionId = undefined;
-    fields.hidden = true;
-    success.hidden = false;
-    success.focus();
+    form.reset();
+    form.querySelector(".fields").hidden = true;
+    status.textContent = "We received your inquiry and will follow up by email.";
+    status.hidden = false;
+    status.focus();
   } catch {
     error.hidden = false;
   } finally {
-    submit.disabled = false;
+    button.disabled = false;
+    button.textContent = "Request a cash offer →";
     form.removeAttribute("aria-busy");
   }
 });
-
-form.querySelector(".reset-form").addEventListener("click", () => {
-  form.reset();
-  fields.hidden = false;
-  success.hidden = true;
-  form.elements.firstName.focus();
-});
-
-document.querySelector("#year").textContent = new Date().getFullYear();
