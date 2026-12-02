@@ -17,7 +17,7 @@
   <meta name="twitter:image" content="https://micahseansimon.github.io/JNSProperties/assets/og.jpg">
   <link rel="icon" href="assets/favicon.svg">
   <link rel="stylesheet" href="styles.css?v=seller">
-  <script src="script.js?v=seller" defer></script>
+  <script src="script.js?v=cash-offer" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#top">Skip to main content</a>
@@ -86,7 +86,7 @@
     <section class="contact section" id="contact">
       <div class="contact-copy"><p class="eyebrow light">Start with a conversation</p><h2>Request your cash offer.</h2><p>No pitch. No obligation. Tell us a little about the property, and we’ll see whether a direct cash purchase fits your goals.</p><blockquote>“You should be able to understand your options without feeling pushed.”</blockquote></div>
       <form class="contact-form" id="contact-form" method="post" action="https://jns-os.vercel.app/api/website-leads">
-        <p id="inquiry-received" class="native-feedback" role="status" tabindex="-1">We received your request and will follow up by email.</p>
+        <p id="inquiry-received" class="native-feedback" role="status" tabindex="-1">We received your request and will follow up about your property.</p>
         <p id="inquiry-error" class="native-feedback native-error" role="alert" tabindex="-1">Your inquiry couldn’t be saved. Check the details below and try again.</p>
         <div class="form-fields">
           <div class="field-row"><label>First name<input required maxlength="75" name="firstName" autocomplete="given-name" placeholder="Your first name"></label><label>Last name<input required maxlength="75" name="lastName" autocomplete="family-name" placeholder="Your last name"></label></div>
@@ -99,13 +99,13 @@
           <button class="button primary wide" type="submit">Request my cash offer <span>↗</span></button>
           <small>JNS Properties may contact you about this inquiry. <a href="#privacy">How we use your information</a>.</small>
         </div>
-        <div class="success" role="status" tabindex="-1" hidden><span>✓</span><h3>Thanks for reaching out.</h3><p>We received your request and will follow up by email.</p><button type="button" class="text-link reset-form">Send another</button></div>
+        <div class="success" role="status" tabindex="-1" hidden><span>✓</span><h3>Thanks for reaching out.</h3><p>We received your request and will follow up about your property.</p><button type="button" class="text-link reset-form">Send another</button></div>
       </form>
     </section>
 
     <section class="privacy section" id="privacy" aria-labelledby="privacy-title">
       <h2 id="privacy-title">Inquiry privacy</h2>
-      <p>We use your name, email, property address, and any phone number or message you provide to answer your inquiry and evaluate the property. Inquiries are stored in our private lead workspace and spreadsheet. Please leave out financial account numbers, passwords and other sensitive documents.</p>
+      <p>We use your name, email, property address, and any phone number or message you provide to answer your inquiry and evaluate the property. Inquiries are stored in our private lead workspace and spreadsheet. We also record the campaign that brought you here when it is included in the link. Please leave out financial account numbers, passwords and other sensitive documents.</p>
     </section>
     <footer><a class="brand footer-brand" href="#top"><span class="brand-mark">JNS</span><span>PROPERTIES</span></a><p>Direct, human-centered property solutions.</p><a href="#privacy">Inquiry privacy</a><p class="copyright">© <span id="year"></span> JNS Properties. All rights reserved.</p></footer>
   </main>
